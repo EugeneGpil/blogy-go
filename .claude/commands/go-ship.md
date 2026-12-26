@@ -9,7 +9,7 @@ I plan and code myself: no planner, no coder, and nobody fixes anything.
 Tests are Go `*_test.go` files that I write. No agent writes them.
 Pass every agent the path of the original PHP app from your memory; ask me if you have none. Never write it into the repo.
 
-0. Run `docker compose run --rm app go test ./...` and put the real result at the top of the report. A failing test is a
+0. Run `docker compose run --rm go go test ./...` and put the real result at the top of the report. A failing test is a
    Blocker; "no test files" is not a pass, say so.
 1. In one message, launch `reviewer`, `idioms`, `security`, `query-cost`, `test-reviewer` and `manual-tester` in parallel, each with
    the scope. Skip `query-cost` when there is no database code yet, and `manual-tester`

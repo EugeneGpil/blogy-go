@@ -1,0 +1,23 @@
+services:
+  go:
+    build:
+      context: docker/go
+      args:
+        - ID_GROUP=${ID_GROUP:-1000}
+        - ID_USER=${ID_USER:-1000}
+    volumes:
+      - ./:/app
+      - ./.git:/app/.git:ro
+      - go_modules_cache:/go/pkg/mod
+      - go_build_cache:/home/app/.cache/go-build
+    working_dir: /app
+    restart: unless-stopped
+    command: go run cmd/web/main.go
+    user: ${ID_USER:-1000}:${ID_GROUP:-1000}
+    ports:
+      - 127.0.0.1:${HTTP_PORT:-80}:8080
+
+volumes:
+  go_modules_cache:
+  go_build_cache:
+
